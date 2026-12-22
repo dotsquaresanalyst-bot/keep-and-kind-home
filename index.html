@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Keep + Kind home page design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Nothing+You+Could+Do&display=swap">
+<link rel="stylesheet" href="assets/css/home.css">
+<style>body{margin:0}</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>This design preview needs JavaScript.</noscript>
+<template id="home">
+<div class="kk {{openCls}}" ref="{{root}}">
+<div class="page">
+
+<div class="ann"><div class="wrap">
+<span>For Christmas delivery: Royal Mail Special Delivery only</span>
+<span class="opt opt2">Free standard UK shipping over £60</span>
+<span class="opt opt2 tnum">{{dispatchShort}}</span>
+</div></div>
+
+<header class="hd"><div class="wrap">
+<div>
+<button class="ic mbtn" type="button" aria-label="Menu" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16"></path></svg></button>
+<nav aria-label="Main"><a href="https://www.keepandkind.com/collections/bags">Bags</a><a href="https://www.keepandkind.com/collections/accessories">Accessories</a><a href="https://www.keepandkind.com/collections/lifestyle">Lifestyle</a><a href="#characters">Characters</a><a href="#gifts">Gifts</a><a href="https://www.keepandkind.com/collections/sale-keep-kind">Sale</a></nav>
+</div>
+<a class="logo" href="https://www.keepandkind.com/" aria-label="Keep + Kind home"><img src="assets/img/logo.png" alt="Keep + Kind" width="200" height="57"></a>
+<div class="ics">
+<a class="ic" href="https://www.keepandkind.com/search" aria-label="Search"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="10" cy="10" r="6.5"></circle><path d="m15 15 4 4"></path></svg></a>
+<a class="ic wide" href="https://www.keepandkind.com/account" aria-label="Account"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="7.5" r="4"></circle><path d="M3.5 19c.8-4 3.7-5.8 7.5-5.8s6.7 1.8 7.5 5.8"></path></svg></a>
+<a class="ic wide" href="https://www.keepandkind.com/pages/swym-wishlist" aria-label="Wishlist"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M11 18.5S3 13.8 3 8.3A4.2 4.2 0 0 1 11 6.5a4.2 4.2 0 0 1 8 1.8c0 5.5-8 10.2-8 10.2z"></path></svg></a>
+<button class="ic" type="button" aria-label="Open your bag" onClick="{{openBag}}" ref="{{bagBtn}}"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M4 7h14v12H4zM8 9.5V6a3 3 0 0 1 6 0v3.5"></path></svg><sc-if value="{{hasItems}}" hint-placeholder-val="{{false}}"><span class="cnt tnum">{{count}}</span></sc-if></button>
+</div>
+</div>
+<div class="mnav {{menuCls}}"><a href="https://www.keepandkind.com/collections/bags">Bags</a><a href="https://www.keepandkind.com/collections/accessories">Accessories</a><a href="https://www.keepandkind.com/collections/lifestyle">Lifestyle</a><a href="#characters">Characters</a><a href="#gifts">Gifts</a><a href="https://www.keepandkind.com/collections/sale-keep-kind">Sale</a></div>
+</header>
+
+<main>
+<section class="hero scal" aria-labelledby="h1">
+<div class="rail" ref="{{rail}}">
+<sc-for list="{{hangs}}" as="h" hint-placeholder-count="8">
+<a class="hang {{h.cls}}" href="{{h.url}}" draggable="false" data-hang="{{h.id}}" aria-label="{{h.label}}" style="--x: {{h.x}}; --w: {{h.w}}; --l: {{h.len}}; --mx: {{h.mx}}; --mw: {{h.mw}}; --ml: {{h.ml}}"><span class="drop" style="display: block; animation-delay: {{h.delay}}"><span class="cord"></span><img src="{{h.img}}" alt="" draggable="false"></span><span class="tag">{{h.name}}<br>{{h.priceText}}</span></a>
+</sc-for>
+</div>
+<div class="wrap">
+<h1 class="h1" id="h1">bags to keep <span class="sr">+</span><span class="pl" aria-hidden="true"><i></i><i></i><i></i></span><br>kind things to give</h1>
+<div class="herocta">
+<p>Colourful, design-led bags, accessories and gifts from independent brands who care.</p>
+<div class="row"><a class="btn go" href="#gifts">Find a gift</a><a class="btn alt" href="https://www.keepandkind.com/collections/bags">Shop bags</a></div>
+<p class="disp tnum">{{dispatchShort}}</p>
+</div>
+</div>
+</section>
+
+<section class="press" aria-label="As seen in"><div class="wrap">
+<span>As seen in</span>
+<img src="assets/img/x_guardian.webp" alt="The Guardian"><img src="assets/img/x_stylist.webp" alt="Stylist"><img src="assets/img/x_hello.webp" alt="Hello!"><img src="assets/img/x_times.webp" alt="The Times">
+</div></section>
+
+<section class="charm scal" id="charm-bar" aria-labelledby="charm-h"><div class="wrap">
+<div>
+<h2 id="charm-h">dress your bag</h2>
+<p class="lede">Pick a bag, clip on a charm and see them together before you buy.</p>
+<fieldset><legend>Your bag</legend><div class="picks">
+<sc-for list="{{bags}}" as="b" hint-placeholder-count="6"><button class="pick" type="button" aria-pressed="{{b.on}}" aria-label="{{b.name}}" onClick="{{b.pick}}"><img src="{{b.img}}" alt=""></button></sc-for>
+</div></fieldset>
+<fieldset><legend>Your charm</legend><div class="picks" style="margin-bottom: 0">
+<sc-for list="{{charms}}" as="c" hint-placeholder-count="6"><button class="pick" type="button" aria-pressed="{{c.on}}" aria-label="{{c.name}}" onClick="{{c.pick}}"><img src="{{c.img}}" alt=""></button></sc-for>
+</div></fieldset>
+</div>
+<div>
+<div class="stage">
+<svg class="flower" viewBox="-100 -100 200 200" aria-hidden="true" style="transform: rotate({{spin}})"><path fill="#EAE190" d="M88.00 0.00A18.5 18.5 0 0 1 81.30 33.68A18.5 18.5 0 0 1 62.23 62.23A18.5 18.5 0 0 1 33.68 81.30A18.5 18.5 0 0 1 0.00 88.00A18.5 18.5 0 0 1 -33.68 81.30A18.5 18.5 0 0 1 -62.23 62.23A18.5 18.5 0 0 1 -81.30 33.68A18.5 18.5 0 0 1 -88.00 0.00A18.5 18.5 0 0 1 -81.30 -33.68A18.5 18.5 0 0 1 -62.23 -62.23A18.5 18.5 0 0 1 -33.68 -81.30A18.5 18.5 0 0 1 -0.00 -88.00A18.5 18.5 0 0 1 33.68 -81.30A18.5 18.5 0 0 1 62.23 -62.23A18.5 18.5 0 0 1 81.30 -33.68A18.5 18.5 0 0 1 88.00 -0.00Z"></path></svg>
+<div class="bagbox" style="aspect-ratio: {{bag.ar}}"><img src="{{bag.img}}" alt="{{bag.name}}"><div class="clip {{clipCls}}" style="left: {{bag.ax}}; top: {{bag.ay}}; width: {{charmW}}"><img src="{{charm.img}}" alt="{{charm.name}}"></div></div>
+</div>
+<div class="sum" aria-live="polite">
+<dl><div><dt>{{bag.name}}</dt><dd class="tnum">{{bag.priceText}}</dd></div><div><dt>{{charm.name}}</dt><dd class="tnum">{{charm.priceText}}</dd></div></dl>
+<div><p class="tot tnum">{{pairTotal}}</p></div>
+<p class="ship" style="grid-column: 1/-1">{{pairShip}}</p>
+<button class="btn but go" type="button" onClick="{{addPair}}">Add both to bag <span class="pl" aria-hidden="true"><i></i><i></i><i></i></span></button>
+</div>
+</div>
+</div></section>
+
+<section class="sec" aria-labelledby="shop-h"><div class="wrap">
+<div class="sh"><h2 id="shop-h">what are you after?</h2><a class="ul" href="https://www.keepandkind.com/collections/shop-all">Shop everything</a></div>
+<div class="bento">
+<a class="tile big" style="--c: #EAE190" href="https://www.keepandkind.com/collections/bags"><img class="cut" src="assets/img/k_bianca.webp" alt=""><b>Bags</b></a>
+<a class="tile" style="--c: #FFBBF8" href="https://www.keepandkind.com/collections/bag-charms-accessories"><img class="cut" src="assets/img/k_heart.webp" alt=""><b>Bag charms</b></a>
+<a class="tile" style="--c: #C9D6DF" href="https://www.keepandkind.com/collections/socks"><img src="assets/img/t_socks.webp" alt=""><b>Socks + slippers</b></a>
+<a class="tile" style="--c: #DDD" href="https://www.keepandkind.com/collections/on-the-go"><img src="assets/img/t_lunch.webp" alt=""><b>On the go</b></a>
+<a class="tile" style="--c: #F86C2F" href="https://www.keepandkind.com/collections/homeware-towels"><img class="cut" src="assets/img/k_mug.webp" alt=""><b>Homeware</b></a>
+</div>
+</div></section>
+
+<section class="find" id="gifts" aria-labelledby="ask"><div class="wrap sec">
+<h2 class="ask" id="ask">find me something <label class="sr" for="budget">Budget</label><select id="budget" value="{{budget}}" onChange="{{setBudget}}"><option value="15">under £15</option><option value="20">under £20</option><option value="30">under £30</option><option value="999">at any price</option></select> for <label class="sr" for="who">Who it is for</label><select id="who" value="{{who}}" onChange="{{setWho}}"><option value="all">anyone at all</option><option value="miffy">a Miffy fan</option><option value="snoopy">a Snoopy fan</option><option value="smiley">a Smiley fan</option><option value="bag">a bag person</option></select></h2>
+<p class="sr" aria-live="polite">{{giftCount}}</p>
+<sc-if value="{{noGifts}}" hint-placeholder-val="{{false}}"><p class="none">{{noGifts}}</p></sc-if>
+<div class="shelf">
+<sc-for list="{{gifts}}" as="g" hint-placeholder-count="5"><div class="gift"><div class="gpic"><img src="{{g.img}}" alt="" style="animation-delay: {{g.delay}}"></div><a class="nm" href="{{g.url}}">{{g.name}}</a><div class="foot"><span class="tnum">{{g.priceText}}<sc-if value="{{g.wasText}}" hint-placeholder-val="{{false}}"><span class="was"><span class="sr">was </span>{{g.wasText}}</span></sc-if></span><button class="add go" type="button" aria-label="{{g.addLabel}}" onClick="{{g.add}}"><span class="pl" aria-hidden="true"><i></i><i></i><i></i></span></button></div></div></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; margin-top: 44px"><a class="btn" href="https://www.keepandkind.com/collections/gifts">See all gift ideas</a><a class="ul" href="https://www.keepandkind.com/products/keep-kind-gift-card">Or send a gift card</a></div>
+</div></section>
+
+<section class="sec" aria-labelledby="look-h"><div class="wrap">
+<div class="sh"><h2 id="look-h">made for good, worn for good times</h2></div>
+<div class="looks">
+<sc-for list="{{looks}}" as="l" hint-placeholder-count="3"><div class="look"><img src="{{l.photo}}" alt="{{l.alt}}"><button class="spot go" type="button" style="left: {{l.x}}; top: {{l.y}}" aria-expanded="{{l.on}}" aria-label="{{l.label}}" onClick="{{l.toggle}}"><span class="pl {{l.star}}" aria-hidden="true"><i></i><i></i><i></i></span></button><div class="lcard {{l.off}}"><div><a class="nm" href="{{l.url}}">{{l.name}}</a><p class="tnum">{{l.priceText}}</p></div><button class="add go" type="button" aria-label="{{l.addLabel}}" onClick="{{l.add}}"><span class="pl" aria-hidden="true"><i></i><i></i><i></i></span></button></div></div></sc-for>
+</div>
+</div></section>
+
+<section aria-labelledby="new-h" style="padding-bottom: clamp(72px, 8cqw, 116px)"><div class="wrap">
+<div class="sh"><h2 id="new-h">just landed</h2><a class="ul" href="https://www.keepandkind.com/collections/new-in">View all new in</a></div>
+<div class="cards">
+<sc-for list="{{fresh}}" as="p" hint-placeholder-count="5"><div class="card"><div class="cardpic"><a class="pic" href="{{p.url}}" aria-label="{{p.name}}"><img src="{{p.a}}" alt=""><img src="{{p.b}}" alt=""></a><button class="add go" type="button" aria-label="{{p.addLabel}}" onClick="{{p.add}}"><span class="pl" aria-hidden="true"><i></i><i></i><i></i></span></button></div><p class="brand">{{p.brand}}</p><a class="nm" href="{{p.url}}">{{p.name}}</a><p class="tnum">{{p.priceText}}</p><sc-if value="{{p.rating}}" hint-placeholder-val="{{false}}"><p class="rate tnum"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.7 5.9 6.3.7-4.7 4.3 1.3 6.3L10 15l-5.6 3.2 1.3-6.3L1 7.6l6.3-.7z"></path></svg>{{p.rating}}</p></sc-if></div></sc-for>
+</div>
+</div></section>
+
+<section id="characters" aria-labelledby="char-h" style="padding-bottom: clamp(72px, 8cqw, 116px)"><div class="wrap">
+<div class="sh"><h2 id="char-h">who’s your favourite?</h2></div>
+<div class="chars">
+<sc-for list="{{chars}}" as="c" hint-placeholder-count="5"><div class="ch {{c.cls}}" style="--c: {{c.bg}}; --t: {{c.fg}}" onMouseEnter="{{c.pick}}"><button class="chb" type="button" aria-expanded="{{c.on}}" aria-label="{{c.name}}" onClick="{{c.pick}}"></button><h3>{{c.name}}</h3><img src="{{c.img}}" alt=""><div class="more"><a class="btn" href="{{c.url}}">{{c.cta}}</a></div></div></sc-for>
+</div>
+</div></section>
+
+<section class="mq {{mqCls}}" aria-label="Brands we stock">
+<div class="mqt">
+<sc-for list="{{brands}}" as="b" hint-placeholder-count="12"><a href="{{b.url}}" tabIndex="{{b.tab}}" aria-hidden="{{b.dup}}">{{b.name}}<span class="pl st" aria-hidden="true"><i></i><i></i><i></i></span></a></sc-for>
+</div>
+<button class="pz" type="button" aria-label="{{mqLabel}}" onClick="{{toggleMq}}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="{{mqIcon}}"></path></svg></button>
+</section>
+
+<section class="why sec" aria-labelledby="why-h"><div class="wrap">
+<div class="sam"><img src="assets/img/sam.webp" alt="Sam, founder of Keep + Kind, with a dog"><span class="pl st" aria-hidden="true"><i></i><i></i><i></i></span><span class="hand">Sam, founder</span></div>
+<div class="col">
+<h2 id="why-h">not perfect, just doing our best</h2>
+<p class="txt">Sam started Keep + Kind in 2020 to prove you can shop kindly without giving up colour. Our edit is small on purpose, drawn from makers who are trying harder, whether that’s recycled fabrics, eco packaging or simply paper tape. <a class="ul" style="font-weight: 600" href="https://www.keepandkind.com/pages/about-us">Read our story</a></p>
+<ul class="vals">
+<li class="val"><img class="boat" src="assets/img/i_ship.webp" alt=""><div><b>Free standard shipping</b>On UK orders over £60</div></li>
+<li class="val"><img class="smi" src="assets/img/i_good.webp" alt=""><div><b>Good things</b>From companies who care</div></li>
+<li class="val"><img class="box" src="assets/img/i_gift.webp" alt=""><div><b>No hassle gifting</b>Gift note + direct delivery options</div></li>
+<li class="val"><img class="ret" src="assets/img/i_ret.webp" alt=""><div><b>Changed your mind?</b>30 day returns on eligible products</div></li>
+</ul>
+</div>
+</div></section>
+
+<section aria-labelledby="soc-h" style="padding-bottom: clamp(84px, 9cqw, 132px)"><div class="wrap">
+<div class="sh"><h2 id="soc-h">@keepandkind</h2><a class="ul" href="https://instagram.com/keepandkind">Follow on Instagram</a></div>
+<div class="soc">
+<a href="https://instagram.com/keepandkind"><img src="assets/img/s_gift.webp" alt="Gift ideas arranged as a Christmas tree"></a>
+<a href="https://instagram.com/keepandkind"><img src="assets/img/s_umb.webp" alt="Smiley Umbrella held open against a brick wall"></a>
+<a href="https://instagram.com/keepandkind"><img src="assets/img/s_press.webp" alt="Keep + Kind spotted in the press"></a>
+<a href="https://instagram.com/keepandkind"><img src="assets/img/s_miffy.webp" alt="The Miffy gift guide"></a>
+</div>
+</div></section>
+</main>
+
+<footer class="foot0"><div class="wrap">
+<div class="nl">
+<h2>10% off your first order</h2>
+<div><p>Join the newsletter and be the first to know about new arrivals, promotions and events.</p>
+<form noValidate="{{true}}" onSubmit="{{subscribe}}"><label class="sr" for="em">Email</label><div class="nf"><input id="em" type="email" autoComplete="email" placeholder="Your email" aria-describedby="em-m" aria-invalid="{{emailBad}}" value="{{email}}" onChange="{{setEmail}}"><button class="btn" type="submit">Subscribe</button></div><p class="msg" id="em-m" aria-live="polite">{{emailMsg}}</p></form></div>
+</div>
+<div class="fl">
+<div style="max-width: 44ch"><h3>About</h3><p>Keep + Kind was founded on the belief that you can be environmentally friendly without compromising style.</p></div>
+<div><h3>Useful information</h3><ul><li><a href="https://www.keepandkind.com/pages/about-klarna">About Klarna</a></li><li><a href="https://www.keepandkind.com/pages/delivery">Delivery</a></li><li><a href="https://www.keepandkind.com/pages/returns">Returns</a></li><li><a href="https://www.keepandkind.com/policies/privacy-policy">Privacy and cookies</a></li><li><a href="https://www.keepandkind.com/policies/terms-of-service">Terms</a></li></ul></div>
+<div><h3>Explore</h3><ul><li><a href="https://www.keepandkind.com/pages/about-us">About us</a></li><li><a href="https://www.keepandkind.com/pages/contact">Contact us</a></li><li><a href="https://www.keepandkind.com/pages/faqs">FAQs</a></li></ul></div>
+<div><h3>Follow</h3><ul><li><a href="https://instagram.com/keepandkind">Instagram</a></li><li><a href="https://www.tiktok.com/@keepandkind">TikTok</a></li><li><a href="https://uk.pinterest.com/keepandkind/">Pinterest</a></li><li><a href="https://www.facebook.com/keepandkind/">Facebook</a></li></ul></div>
+</div>
+<p class="legal">© 2026, Keep + Kind.</p>
+</div></footer>
+</div>
+
+<button class="scrim" type="button" tabIndex="-1" aria-label="Close bag" onClick="{{closeBag}}"></button>
+<aside class="bag" role="dialog" aria-modal="true" aria-label="Your bag" onKeyDown="{{bagKey}}" ref="{{drawer}}">
+<div class="bh"><h2>your bag</h2><button class="ic" type="button" aria-label="Close bag" onClick="{{closeBag}}" ref="{{closeBtn}}"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="m5 5 12 12M17 5 5 17"></path></svg></button></div>
+<div class="prog"><span class="tnum">{{shipMsg}}</span><div class="bar"><i style="transform: scaleX({{shipPct}})"></i></div></div>
+<div class="lines">
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{false}}"><p style="padding: 28px 0">Nothing in here yet. <a class="ul" href="#charm-bar" onClick="{{closeBag}}">Dress a bag</a> or <a class="ul" href="#gifts" onClick="{{closeBag}}">find a gift</a>.</p></sc-if>
+<sc-for list="{{lines}}" as="i" hint-placeholder-count="0"><div class="line"><img src="{{i.img}}" alt=""><div><p style="font-weight: 600; line-height: 1.35">{{i.name}}</p><p class="tnum">{{i.qtyText}}</p><button class="rm ul" type="button" aria-label="{{i.rmLabel}}" onClick="{{i.remove}}">Remove</button></div><span class="tnum">{{i.total}}</span></div></sc-for>
+</div>
+<sc-if value="{{hasItems}}" hint-placeholder-val="{{false}}"><div class="bf"><div><span>Subtotal</span><span class="tnum">{{subtotal}}</span></div><a class="btn" href="https://www.keepandkind.com/cart">Checkout</a></div></sc-if>
+</aside>
+<img class="fly" alt="" aria-hidden="true" ref="{{flyer}}" src="assets/img/k_mandarin.webp">
+</div>
+</template>
+<script src="assets/vendor/react.production.min.js"></script>
+<script src="assets/vendor/react-dom.production.min.js"></script>
+<script src="assets/js/template.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>
