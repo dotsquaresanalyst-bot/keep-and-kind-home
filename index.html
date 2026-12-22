@@ -108,24 +108,24 @@
 <div style="display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; margin-top: 44px"><a class="btn" href="https://www.keepandkind.com/collections/gifts">See all gift ideas</a><a class="ul" href="https://www.keepandkind.com/products/keep-kind-gift-card">Or send a gift card</a></div>
 </div></section>
 
-<section class="sec" aria-labelledby="look-h"><div class="wrap">
-<div class="sh"><h2 id="look-h">made for good, worn for good times</h2></div>
-<div class="looks">
-<sc-for list="{{looks}}" as="l" hint-placeholder-count="3"><div class="look"><img src="{{l.photo}}" alt="{{l.alt}}"><button class="spot go" type="button" style="left: {{l.x}}; top: {{l.y}}" aria-expanded="{{l.on}}" aria-label="{{l.label}}" onClick="{{l.toggle}}"><span class="pl {{l.star}}" aria-hidden="true"><i></i><i></i><i></i></span></button><div class="lcard {{l.off}}"><div><a class="nm" href="{{l.url}}">{{l.name}}</a><p class="tnum">{{l.priceText}}</p></div><button class="add go" type="button" aria-label="{{l.addLabel}}" onClick="{{l.add}}"><span class="pl" aria-hidden="true"><i></i><i></i><i></i></span></button></div></div></sc-for>
-</div>
-</div></section>
-
-<section aria-labelledby="new-h" style="padding-bottom: clamp(72px, 8cqw, 116px)"><div class="wrap">
+<section aria-labelledby="new-h" style="padding-top: clamp(72px, 5.4cqw, 88px); padding-bottom: clamp(72px, 8cqw, 116px)"><div class="wrap">
 <div class="sh"><h2 id="new-h">just landed</h2><a class="ul" href="https://www.keepandkind.com/collections/new-in">View all new in</a></div>
 <div class="cards">
 <sc-for list="{{fresh}}" as="p" hint-placeholder-count="5"><div class="card"><div class="cardpic"><a class="pic" href="{{p.url}}" aria-label="{{p.name}}"><img src="{{p.a}}" alt=""><img src="{{p.b}}" alt=""></a><button class="add go" type="button" aria-label="{{p.addLabel}}" onClick="{{p.add}}"><span class="pl" aria-hidden="true"><i></i><i></i><i></i></span></button></div><p class="brand">{{p.brand}}</p><a class="nm" href="{{p.url}}">{{p.name}}</a><p class="tnum">{{p.priceText}}</p><sc-if value="{{p.rating}}" hint-placeholder-val="{{false}}"><p class="rate tnum"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1 2.7 5.9 6.3.7-4.7 4.3 1.3 6.3L10 15l-5.6 3.2 1.3-6.3L1 7.6l6.3-.7z"></path></svg>{{p.rating}}</p></sc-if></div></sc-for>
 </div>
 </div></section>
 
-<section id="characters" aria-labelledby="char-h" style="padding-bottom: clamp(72px, 8cqw, 116px)"><div class="wrap">
+<section id="characters" aria-labelledby="char-h"><div class="wrap">
 <div class="sh"><h2 id="char-h">who’s your favourite?</h2></div>
 <div class="chars">
 <sc-for list="{{chars}}" as="c" hint-placeholder-count="5"><div class="ch {{c.cls}}" style="--c: {{c.bg}}; --t: {{c.fg}}" onMouseEnter="{{c.pick}}"><button class="chb" type="button" aria-expanded="{{c.on}}" aria-label="{{c.name}}" onClick="{{c.pick}}"></button><h3>{{c.name}}</h3><img src="{{c.img}}" alt=""><div class="more"><a class="btn" href="{{c.url}}">{{c.cta}}</a></div></div></sc-for>
+</div>
+</div></section>
+
+<section class="sec" aria-labelledby="look-h"><div class="wrap">
+<div class="sh"><h2 id="look-h">made for good, worn for good times</h2></div>
+<div class="looks">
+<sc-for list="{{looks}}" as="l" hint-placeholder-count="3"><div class="look"><img src="{{l.photo}}" alt="{{l.alt}}"><button class="spot go" type="button" style="left: {{l.x}}; top: {{l.y}}" aria-expanded="{{l.on}}" aria-label="{{l.label}}" onClick="{{l.toggle}}"><span class="pl {{l.star}}" aria-hidden="true"><i></i><i></i><i></i></span></button><div class="lcard {{l.off}}"><div><a class="nm" href="{{l.url}}">{{l.name}}</a><p class="tnum">{{l.priceText}}</p></div><button class="add go" type="button" aria-label="{{l.addLabel}}" onClick="{{l.add}}"><span class="pl" aria-hidden="true"><i></i><i></i><i></i></span></button></div></div></sc-for>
 </div>
 </div></section>
 
